@@ -1,7 +1,7 @@
 # 1151-HW9-413262445--
-# Infinite Jumping
+# Cloud Jumping
 
-> 1151 VR 課程 HW9 — 雲朵跳躍小遊戲（Cloud Jump Mini Game）
+> 雲朵跳躍小遊戲（Cloud Jump Mini Game）
 
 ## 專案簡介
 
@@ -30,13 +30,13 @@ TitleScene ──► GameScene（第 1 關）──► level2（第 2 關）─�
 |---|---|---|
 | `PlayerController.cs` | Wizard（玩家） | 處理左右移動、跳躍、角色翻轉、動畫切換、掉落重來，以及碰到金幣與終點旗的判定 |
 | `CameraController.cs` | Main Camera | 讓相機的 Y 座標跟隨玩家往上移動 |
-| `GameDirector.cs` | GameDirector（空物件） | 管理金幣數量並更新畫面上的金幣文字；過關時把本關金幣累計到總數 |
+| `GameDirector.cs` | GameDirector | 管理金幣數量並更新畫面上的金幣文字；過關時把本關金幣累計到總數 |
 | `CoinController.cs` | coin（Prefab） | 讓金幣左右翻轉模擬旋轉，並上下浮動 |
 | `MovingCloud.cs` | 第 2 關部分雲朵 | 讓雲朵以正弦曲線左右來回移動 |
 | `BounceCloud.cs` | 第 2 關彈跳雲 | 玩家從上方踩到時給予向上的力，把玩家彈高 |
-| `TitleDirector.cs` | TitleDirector（空物件） | 提供按鈕呼叫的 `loadLevel()`，重置金幣、播放點擊音效並載入關卡 |
-| `ClearDirector.cs` | ClearDirector（空物件） | 在結算畫面顯示金幣結果，點擊畫面回到標題 |
-| `BGMplayer.cs` | BGM（空物件） | 背景音樂播放器，使用 `DontDestroyOnLoad` 讓音樂在切換場景時不中斷，並提供 `Click()` 播放按鈕音效 |
+| `TitleDirector.cs` | TitleDirector | 提供按鈕呼叫的 `loadLevel()`，重置金幣、播放點擊音效並載入關卡 |
+| `ClearDirector.cs` | ClearDirector | 在結算畫面顯示金幣結果，點擊畫面回到標題 |
+| `BGMplayer.cs` | BGM | 背景音樂播放器，使用 `DontDestroyOnLoad` 讓音樂在切換場景時不中斷，並提供 `Click()` 播放按鈕音效 |
 
 ### 重點實作
 
