@@ -38,15 +38,6 @@ TitleScene ──► GameScene（第 1 關）──► level2（第 2 關）─�
 | `ClearDirector.cs` | ClearDirector | 在結算畫面顯示金幣結果，點擊畫面回到標題 |
 | `BGMplayer.cs` | BGM | 背景音樂播放器，使用 `DontDestroyOnLoad` 讓音樂在切換場景時不中斷，並提供 `Click()` 播放按鈕音效 |
 
-### 重點實作
-
-- **移動與跳躍**：使用 `Rigidbody2D.AddForce` 施力移動，而不是直接修改座標，讓 Physics 能正確做碰撞判定。
-- **防止空中連跳**：Y 方向速度接近 0（站在雲上）時才允許跳躍。
-- **動畫切換**：透過 Animator 的 `isRun`、`isJump` 兩個 Bool 參數切換 Idle / Run / Jump。
-- **碰撞偵測**：終點旗與金幣使用 Trigger 模式，在 `OnTriggerEnter2D` 中判斷。金幣用 Tag `Coin` 辨識，終點旗用物件名稱 `flag` 辨識。
-- **跨場景資料**：金幣累計使用 `static` 變數保存，不使用存檔，從標題畫面重新開始時歸零。
-- **按鈕音效不被切斷**：點擊音效由不會被刪除的 BGM 物件播放，因此切換場景時音效能完整播出。
-
 ## 參數設置
 
 ### PlayerController（Wizard）
